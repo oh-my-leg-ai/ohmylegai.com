@@ -10,27 +10,23 @@ export const EN = {
   s2h:'We mark where to go and where to stop', s2p:'We agree on what the agent may see and do, and on the points where a person checks and decides.',
   s3h:'We connect the tools you use', s3p:'Agents plug into your current email, documents and internal systems. We start by running one small job.',
   s4h:'We review results and adjust', s4p:'We find and fix mistakes together with your team. When your work changes, the workflow changes too.',
-  c0:'Also from Oh My Leg AI', c1:'Play a movie and your other screens go dark', c2:'<strong>CineDim</strong> is a small app for movie nights. Play a video full screen and it covers your other monitors in black, then brings them back when you finish.',
-  play:'Play the movie', stop:'Stop the movie',
-  c3:'Windows and Mac versions are on the way. Dimming by hand is free. Automatic dimming is free for 14 days, then a one-time $1.99.',
-  c4:'CineDim does not collect personal information. <a href="/cinedim/privacy/">Privacy policy</a>',
-  k1:'Which job goes first?', k2:'Your picks go into the email. Each one also adds a pair of legs.', k3:'Write to us and we will start by asking how you work today.', a1:'Menu', a2:'Jobs to hand over', a3:'Cutaway of an office building. The agent moves from room to room and works', a4:'Pick the jobs to hand over', bad:'Please use Korean, English letters or numbers.', mail:'Write an email with this list', copy:'Copy address', copied:'Copied', priv:'CineDim privacy policy',
+  k1:'Which job goes first?', k2:'Your picks go into the email. Each one also adds a pair of legs.', k3:'Write to us and we will start by asking how you work today.', a1:'Menu', a2:'Jobs to hand over', a3:'Cutaway of an office building. The agent moves from room to room and works', a4:'Pick the jobs to hand over', bad:'Please use Korean, English letters or numbers.', mail:'Write an email with this list', copy:'Copy address', copied:'Copied',
 };
-export const KO = { title:'뇌다리AI - 회사에 맞춘 에이전틱 워크플로', soundOn:'소리 끄기', stop:'영화 끄기', copied:'복사했습니다', bad:'한글, 영문, 숫자로 적어 주세요.' };
+export const KO = { title:'뇌다리에이아이 - 회사에 맞춘 에이전틱 워크플로', soundOn:'소리 끄기', copied:'복사했습니다', bad:'한글·영문·숫자만 입력할 수 있습니다.' };
 
 export const T = {
   ko: {
     h1: ['AI에 다리를 답니다'], h1m: ['AI에', '다리를', '답니다'], aria: 'AI에 다리를 답니다', def: '뇌다리에이아이',
     rooms: { mail:'메일함', sales:'영업', finance:'재무', hr:'인사', files:'자료실', system:'사내 시스템', boss:'결재', ship:'발송', meet:'회의실', tea:'탕비실' },
     jobs: [
-      { t:'견적 문의에 답하기', doc:['견적서', [['품목','3개'],['합계','1,284,000원'],['단가 근거','이번 달 단가표']]], steps:[['mail','문의 메일에서 품목과 수량을 뽑았습니다.'],['files','단가표에서 맞는 단가를 찾았습니다.'],['sales','견적서 초안을 썼습니다.'],['boss','도장을 받았습니다.'],['ship','고객에게 견적서를 보냈습니다.']] },
-      { t:'월말 마감하기', doc:['마감 보고서', [['전표','이번 달 전체'],['안 맞는 2건','이중 입력, 취소 제안'],['빠진 증빙','모두 첨부']]], steps:[['system','이번 달 전표를 모두 불러왔습니다.'],['finance','통장 내역과 맞춰 안 맞는 2건을 찾았습니다.'],['files','빠진 증빙을 찾아 붙였습니다.'],['boss','도장을 받았습니다.'],['meet','회의 자료로 올려 두었습니다.']] },
-      { t:'새 직원 맞이하기', doc:['권한 신청서', [['계정','메일, 메신저'],['권한','소속 부서만'],['시작','입사 첫날']]], steps:[['hr','입사일과 부서를 확인했습니다.'],['system','계정과 권한 신청서를 만들었습니다.'],['meet','첫 주 일정을 잡았습니다.'],['boss','도장을 받았습니다.'],['mail','환영 메일과 안내문을 보냈습니다.']] },
+      { t:'견적 문의에 답하기', doc:['견적서', [['품목','3개'],['합계','1,284,000원'],['단가 기준','이번 달 단가표']]], steps:[['mail','문의 메일에서 품목과 수량을 추출했습니다.'],['files','단가표에서 품목별 단가를 찾았습니다.'],['sales','견적서 초안을 작성했습니다.'],['boss','결재를 받았습니다.'],['ship','고객에게 견적서를 보냈습니다.']] },
+      { t:'월말 마감하기', doc:['마감 보고서', [['전표','이번 달 전체'],['불일치 2건','중복 입력, 취소 제안'],['빠진 증빙','모두 첨부']]], steps:[['system','이번 달 전표를 모두 불러왔습니다.'],['finance','통장 내역과 대조해 차이가 나는 2건을 찾았습니다.'],['files','빠진 증빙을 찾아 첨부했습니다.'],['boss','결재를 받았습니다.'],['meet','보고서를 회의 자료로 올렸습니다.']] },
+      { t:'신규 직원 입사 준비', doc:['권한 신청서', [['계정','메일, 메신저'],['권한','소속 부서만'],['시작','입사 첫날']]], steps:[['hr','입사일과 부서를 확인했습니다.'],['system','계정 및 권한 신청서를 작성했습니다.'],['meet','첫 주 일정을 잡았습니다.'],['boss','결재를 받았습니다.'],['mail','환영 메일과 안내문을 보냈습니다.']] },
     ],
-    done: '방 다섯 곳을 다녀왔습니다. 사람은 도장을 한 번 찍었습니다.', wait: '서류를 들고 도장을 기다립니다.',
-    tasks: ['견적서 쓰기','메일 분류와 답장','주문 입력','재고 확인','월말 마감','회의록 정리','계약서 검토','고객 문의 응대','보고서 쓰기','입사 준비'],
+    done: '방 다섯 곳에서 업무를 마쳤습니다. 사람은 도장을 한 번 찍었습니다.', wait: '서류를 들고 결재를 기다립니다.',
+    tasks: ['견적서 작성','메일 분류와 답장','주문 입력','재고 확인','월말 마감','회의록 정리','계약서 검토','고객 문의 응대','보고서 작성','입사 준비'],
     subj: n => `${n ? n + ' - ' : ''}에이전틱 워크플로 문의`,
-    body: (n, l) => `안녕하세요.\n\n회사: ${n}\n맡기고 싶은 일:\n${l.map(x => '- ' + x).join('\n') || '- '}\n\n지금 일하는 방식과 불편한 점:\n\n\n연락받을 분과 연락처:\n`,
+    body: (n, l) => `안녕하세요.\n\n회사: ${n}\n맡기고 싶은 일:\n${l.map(x => '- ' + x).join('\n') || '- '}\n\n지금 일하는 방식과 불편한 점:\n\n\n담당자 이름과 연락처:\n`,
   },
   en: {
     h1: ['WE GIVE AI LEGS'], h1m: ['WE GIVE', 'AI LEGS'], aria: 'We give AI legs', def: '뇌다리에이아이',

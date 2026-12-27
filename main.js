@@ -202,27 +202,6 @@ scene(stroll, (dt, now) => {
   drawWalker(c, { x: G.x, y: h, s, name: who(), pal: PAL.onWhite, phase: G.ph, amp, dir: G.dir, lean: clamp(G.v / 3000, -.12, .12), t: now });
 });
 
-/* ---------- CineDim ---------- */
-const film = $('#film'), seat = $('#seat'), cine = $('.cine'); let playing = false, ft = 0, sit = 0;
-function setPlay(v) { playing = v; cine.classList.toggle('dark', v); const b = $('#play'); b.dataset.i = v ? 'stop' : 'play'; b.textContent = S(b.dataset.i); }
-$('#play').onclick = () => setPlay(!playing);
-addEventListener('keydown', e => { if (e.key === 'Escape') setPlay(false); });
-new IntersectionObserver(e => { if (!e[0].isIntersecting && playing) setPlay(false); }).observe(cine);
-const ridge = (x, k) => Math.sin(x * .9 + k) * .5 + Math.sin(x * 2.3 + k * 2) * .28 + Math.sin(x * 5.1 + k * 5) * .1;
-scene(film, dt => {
-  const [c, w, h] = fit(film); if (playing || !ft) ft += dt || .01; const u = h / 100, sun = 58 - Math.min(26, ft * 1.4);
-  const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#1b1446'); g.addColorStop(.42, '#7d2f6b'); g.addColorStop(.72, '#f0654a'); g.addColorStop(1, '#ffc46b'); c.fillStyle = g; c.fillRect(0, 0, w, h);
-  c.fillStyle = '#fff'; for (let i = 0; i < 46; i++) { c.globalAlpha = .25 + .5 * Math.abs(Math.sin(ft * .8 + i)); c.fillRect((Math.sin(i * 12.99) * 437.5 % 1 + 1) % 1 * w, ((Math.sin(i * 78.2) * 937.1 % 1 + 1) % 1) * 40 * u, u * .5, u * .5); } c.globalAlpha = 1;
-  c.fillStyle = '#ffe9b8'; c.beginPath(); c.arc(w * .64, sun * u, 13 * u, 0, 7); c.fill();
-  [['#a8415f', 64, 13, .02], ['#6a2857', 74, 11, .05], ['#2b1238', 87, 5, .16]].forEach(([col, y, a, sp], k) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, h); for (let i = 0; i <= 60; i++) c.lineTo(i / 60 * w, (y - ridge(i / 60 * 7 + ft * sp * 3, k * 2 + 1) * a) * u); c.lineTo(w, h); c.fill(); });
-  const wx = 7 * .4 + ft * .48, gy = (87 - ridge(wx, 5) * 5) * u;
-  drawWalker(c, { x: w * .4, y: gy, s: u * .19, name: who(), pal: { fill: '#2b1238', ink: '#ffc46b', leg: '#2b1238', far: '#1c0b26' }, phase: ft * 1.05, amp: 1, t: ft, lean: .04 });
-  if (!playing) { c.fillStyle = 'rgba(20,8,28,.45)'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(w/2 - 9*u, h/2 - 12*u); c.lineTo(w/2 + 13*u, h/2); c.lineTo(w/2 - 9*u, h/2 + 12*u); c.lineJoin = 'round'; c.fill(); }
-});
-$('.mid').onclick = () => setPlay(!playing); $('.mid').style.cursor = 'pointer';
-scene(seat, (dt, now) => { const [c, w, h] = fit(seat); sit += ((playing ? 1 : 0) - sit) * Math.min(1, dt * 5);
-  drawWalker(c, { x: w / 2 - 20, y: h - 4, s: h / 205, name: who(), pal: playing ? PAL.onBlack : PAL.onWhite, sit: sit > .4 ? sit : 0, amp: 0, t: now, lean: sit * -.13 }); });
-
 /* ---------- 문의 ---------- */
 const picked = new Set(), Z = { n: 1, ph: 0, x: 0, j: 0 };
 function mail() {
@@ -248,6 +227,7 @@ function apply() {
   $$('[data-i]').forEach(e => { e.innerHTML = S(e.dataset.i); }); $('#name').placeholder = S('namePh'); $$('[data-al]').forEach(e => { AL[e.dataset.al] ??= e.getAttribute('aria-label'); e.setAttribute('aria-label', lang === 'en' ? EN[e.dataset.al] : AL[e.dataset.al]); });
   $('#lang').textContent = lang === 'ko' ? 'English' : '한국어'; $('#lang').lang = lang === 'ko' ? 'en' : 'ko';
   $('#tabs').innerHTML = ''; t().jobs.forEach((j, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = j.t; b.setAttribute('aria-pressed', i === W.job && W.started); b.onclick = () => start(i); $('#tabs').append(b); });
+  $$('a[href^="/cinedim/"]').forEach(a => { a.href = '/cinedim/' + (q || lang === 'en' ? '?lang=' + lang : ''); });
   chips(); headline(); words(); if (W.started) start(W.job);
 }
 $('#lang').onclick = () => { lang = lang === 'ko' ? 'en' : 'ko'; history.replaceState(null, '', '?lang=' + lang + location.hash); apply(); };

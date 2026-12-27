@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineDim - 영화를 틀면 옆 모니터가 어두워집니다</title>
+<meta name="description" content="영상을 전체 화면으로 보면 옆 모니터를 가리는 앱입니다.">
+<link rel="canonical" href="https://ohmylegai.com/cinedim/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ohmylegai.com/cinedim/">
+<meta property="og:title" content="CineDim - 영화를 틀면 옆 모니터가 어두워집니다">
+<meta property="og:description" content="영상을 전체 화면으로 보면 옆 모니터를 가리는 앱입니다.">
+<meta property="og:image" content="https://ohmylegai.com/assets/og-cinedim.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dfe5e7">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch.png">
+<link rel="preload" href="/assets/wanted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/cinedim/style.css">
+</head>
+<body class="cd">
+<a class="skip" href="#feat" data-i="skip">본문으로 건너뛰기</a>
+<div class="room" id="room">
+  <header class="nav">
+    <a class="logo" href="/" aria-label="뇌다리에이아이"><img src="/assets/favicon.svg" alt="" width="48" height="48"></a>
+    <nav aria-label="메뉴" data-al="menu">
+      <a href="/#work" data-i="n1">서비스</a>
+      <a href="/#how" data-i="n2">제작 과정</a>
+      <a class="keep" href="/cinedim/" aria-current="page">CineDim</a>
+      <a class="keep" href="/#contact" data-i="n3">문의</a>
+    </nav>
+    <div class="tools"><button type="button" id="lang" lang="en">English</button></div>
+  </header>
+  <main>
+  <div class="wrap top">
+    <h1 data-i="h1">영화를 틀면<br>옆 화면이 어두워집니다</h1>
+    <p class="fade" data-i="lead"><strong>CineDim</strong>은 영화를 볼 때 쓰는 앱입니다. 영상을 전체 화면으로 재생하면 다른 모니터를 검게 가리고, 전체 화면을 종료하면 원래대로 되돌립니다.</p>
+  </div>
+  <section class="try" aria-label="모니터 세 대로 CineDim을 체험하는 화면" data-al="try">
+    <div class="desk" id="desk" aria-hidden="true">
+      <div class="mon side"><div class="scr chat"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="mon mid"><div class="scr"><div class="win"><canvas id="film"></canvas></div></div></div>
+      <div class="mon side"><div class="scr sheet"></div></div>
+    </div>
+    <canvas id="seat" aria-hidden="true"></canvas>
+    <div class="ctl">
+      <button type="button" id="play" data-i="play">영화 틀기</button>
+      <button type="button" id="stop" data-i="stop" hidden>전체 화면 종료</button>
+      <div class="dark" role="group" aria-labelledby="dk"><span id="dk" data-i="dark">어두운 정도</span><button type="button" data-d="75">75%</button><button type="button" data-d="90">90%</button><button type="button" data-d="100">100%</button></div>
+    </div>
+    <p class="tip" id="tip" role="status">가운데 모니터나 ‘영화 틀기’ 버튼을 누르면 체험이 시작됩니다.</p>
+  </section>
+  </main>
+</div>
+
+<section class="feat" id="feat">
+  <div class="wrap">
+    <h2 data-i="featH">영화 볼 때 편한 기능</h2>
+    <ul>
+      <li><h3 data-i="f1h">영상을 볼 때만 가립니다</h3><p data-i="f1p">문서를 전체 화면으로 열어도 다른 모니터는 가리지 않습니다. 화면을 자동으로 가리지 않을 앱도 정할 수 있습니다.</p></li>
+      <li><h3 data-i="f2h">잠깐 멈춰도 어둡습니다</h3><p data-i="f2p">영화를 멈추고 자리를 비워도 옆 화면은 어둡게 유지됩니다. 전체 화면을 종료하면 원래대로 돌아옵니다.</p></li>
+      <li><h3 data-i="f3h">필요하면 잠깐 볼 수 있습니다</h3><p data-i="f3p">설정을 켜 두면 마우스를 올린 화면만 잠깐 밝아집니다. 마우스를 다른 곳으로 옮기면 다시 어두워집니다.</p></li>
+      <li><h3 data-i="f4h">어두운 정도를 고릅니다</h3><p data-i="f4p">75%, 90%, 100% 중에서 고릅니다. 검은색으로 덮는 방식이라 모니터 전원은 꺼지지 않습니다.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="price">
+  <div class="wrap">
+    <h2 data-i="priceH">직접 가리는 기능은 계속 무료입니다</h2>
+    <div class="tickets">
+      <div class="ticket"><h3 data-i="freeH">무료</h3><p data-i="freeP">메뉴나 단축키로 원하는 화면을 직접 가립니다. 기간 제한이 없습니다.</p></div>
+      <div class="ticket red"><h3 data-i="proH">1.99달러</h3><p data-i="proP">영상 재생을 감지해 다른 화면을 자동으로 가립니다. 14일 동안 무료로 써 보고, 계속 쓰려면 한 번만 결제합니다. 체험이 끝나도 자동으로 결제되지 않습니다.</p></div>
+    </div>
+    <div class="facts"><p><b data-i="status">윈도우용과 맥용 앱 출시를 준비하고 있습니다.</b></p><p><span data-i="privacy">가입이 필요 없고 개인정보도 수집하지 않습니다.</span> <a href="/cinedim/privacy/" data-i="privLink">개인정보 처리방침</a></p></div>
+  </div>
+</section>
+
+<section class="contact cd-foot">
+  <footer>
+    <a href="/"><img src="/assets/seal-white.png" alt="뇌다리에이아이" width="72" height="72"></a>
+    <p><span data-i="maker">뇌다리에이아이가 만든 앱</span><br><a href="/" data-i="n1">서비스</a></p>
+    <p><span data-i="ask">문의는 메일로 받습니다.</span><br><a href="mailto:contact@ohmylegai.com?subject=CineDim">contact@ohmylegai.com</a></p>
+    <p>© 2026 뇌다리에이아이</p>
+  </footer>
+</section>
+<script type="module" src="/cinedim/app.js"></script>
+</body>
+</html>
