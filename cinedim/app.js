@@ -1,5 +1,6 @@
 import { drawWalker, fit, PAL } from '/walker.js';
 import { EN, KO } from '/cinedim/text.js';
+import { stores } from '/stores.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, NAME = '뇌다리에이아이';
 $$('[data-i]').forEach(e => KO[e.dataset.i] ??= e.innerHTML); $$('[data-al]').forEach(e => KO[e.dataset.al] ??= e.getAttribute('aria-label')); KO.title = document.title; KO.tip0 = $('#tip').textContent;
@@ -50,7 +51,7 @@ let last = 0, seen = true; new IntersectionObserver(e => { seen = e[0].isInterse
 /* ---------- 언어 ---------- */
 function apply() {
   document.documentElement.lang = lang; document.title = S('title');
-  $$('[data-i]').forEach(e => { e.innerHTML = S(e.dataset.i); }); $$('[data-al]').forEach(e => e.setAttribute('aria-label', S(e.dataset.al))); set(state);
+  $$('[data-i]').forEach(e => { e.innerHTML = S(e.dataset.i); }); $$('[data-al]').forEach(e => e.setAttribute('aria-label', S(e.dataset.al))); set(state); stores(lang);
   $$('a[href^="/"]').forEach(a => { const u = new URL(a.getAttribute('href'), location.origin); if (u.pathname.includes('privacy')) return; if (q || lang === 'en') u.searchParams.set('lang', lang); else u.searchParams.delete('lang'); a.setAttribute('href', u.pathname + u.search + u.hash); });
   $('#lang').textContent = lang === 'ko' ? 'English' : '한국어'; $('#lang').lang = lang === 'ko' ? 'en' : 'ko';
 }

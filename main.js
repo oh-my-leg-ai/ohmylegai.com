@@ -72,7 +72,12 @@ function headLegs(now) {
   }
 }
 const wordsSeen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.querySelector('svg')?.classList.replace('wait', 'go'); e.target.seen = true; } }), { threshold: .35 });
-function words() { $$('.word').forEach(e => { e.innerHTML = ''; const { v } = word(e, lang === 'ko' ? e.dataset.w : e.dataset.we, e.clientWidth, e.clientHeight); if (e.seen) v.classList.remove('wait'); wordsSeen.observe(e); }); }
+function words() { const all = $$('.word'), tx = e => lang === 'ko' ? e.dataset.w : e.dataset.we; all.forEach(e => { e.innerHTML = ''; });
+  const sw = Math.min(...all.map(e => line(tx(e), 0, 0, e.clientWidth, e.clientHeight).sw));   // 네 낱말의 획 굵기를 같게 한다
+  all.forEach(e => { const { v } = word(e, tx(e), e.clientWidth, e.clientHeight, 0, sw); if (e.seen) v.classList.remove('wait'); wordsSeen.observe(e); }); }
+
+/* ---------- 도입 문단 끝에 도장 ---------- */
+function leadSeal() { $('#leadSeal').replaceChildren(imprint(who(), 120, '#fff', 5)); }
 
 /* ---------- 첫 화면 ---------- */
 const H = { x: -120, v: 0, ph: 0, dir: 1, to: null, hop: 0, hv: 0, sq: 0, n: 1, idle: 0, last: 0 };
@@ -139,7 +144,7 @@ function start(j) {
   W.seq = (W.seq || 0) + 1; W.cy = null;
   P = plan(); Object.assign(W, { at: null, fast: 1, job: j, i: 0, q: [], docs: 0, trail: [], state: 'go', started: true, room: null, x: P.sx, fl: P.rows - 1, y: null }); $('#doc').hidden = true; $('#done').textContent = '';
   $$('#tabs button').forEach((b, i) => b.setAttribute('aria-pressed', i === j)); $('#log').innerHTML = '';
-  t().jobs[j].steps.forEach(([r, x]) => { const li = document.createElement('li'); li.innerHTML = `<b>${t().rooms[r]}</b><span>${x}</span>`; $('#log').append(li); }); next();
+  t().jobs[j].steps.forEach(([r, x]) => { const li = document.createElement('li'); li.innerHTML = `<b>${t().rooms[r]}</b><span>${x}</span>`; $('#log').append(li); }); $('#log').style.setProperty('--n', t().jobs[j].steps.length); next();
 }
 function next() {
   const st = t().jobs[W.job].steps[W.i];
@@ -226,7 +231,7 @@ scene($('#crawl'), (dt, now) => {
 });
 
 /* ---------- 이름, 언어 ---------- */
-$('#name').addEventListener('input', e => { typed = e.target.value; $('#nameNote').textContent = typed.trim() && !clean(typed) && !e.isComposing ? S('bad') : ''; H.sq = .8; H.idle = 0; mail(); });
+$('#name').addEventListener('input', e => { typed = e.target.value; $('#nameNote').textContent = typed.trim() && !clean(typed) && !e.isComposing ? S('bad') : ''; H.sq = .8; H.idle = 0; leadSeal(); mail(); });
 $('#nameform').onsubmit = e => { e.preventDefault(); $('#name').blur(); $('#tabs').scrollIntoView({ block: 'start' }); start(W.job); };
 const AL = {};
 function apply() {
@@ -235,7 +240,7 @@ function apply() {
   $('#lang').textContent = lang === 'ko' ? 'English' : '한국어'; $('#lang').lang = lang === 'ko' ? 'en' : 'ko';
   $('#tabs').innerHTML = ''; t().jobs.forEach((j, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = j.t; b.setAttribute('aria-pressed', i === W.job && W.started); b.onclick = () => start(i); $('#tabs').append(b); });
   $$('a[href^="/apps/"]').forEach(a => { a.href = '/apps/' + (q || lang === 'en' ? '?lang=' + lang : ''); });
-  chips(); headline(); words(); if (W.started) start(W.job);
+  chips(); headline(); words(); leadSeal(); if (W.started) start(W.job);
 }
 $('#lang').onclick = () => { lang = lang === 'ko' ? 'en' : 'ko'; history.replaceState(null, '', '?lang=' + lang + location.hash); apply(); };
 let iw = innerWidth, rz; addEventListener('resize', () => { if (innerWidth === iw) return; iw = innerWidth; clearTimeout(rz); rz = setTimeout(() => { headline(); words(); }, 180); });
