@@ -1,6 +1,6 @@
 export const EN = {
-  title: 'CineDim - Play a movie and your other monitors go dark', skip: 'Skip to content', n1: 'What we do', n2: 'How we build', n3: 'Contact', menu: 'Menu', try: 'Try CineDim on three monitors',
-  h1: 'Play a movie.<br>The other screens go dark.', lead: '<strong>CineDim</strong> is a small app for movie nights. Play a video full screen and it covers your other monitors in black, then brings them back when you finish.',
+  title: 'CineDim - Play a movie and your other monitors go dark', skip: 'Skip to content', n1: 'What we do', n2: 'How we build', n3: 'Contact', n4: 'Apps', menu: 'Menu', try: 'Try CineDim on three monitors',
+  h1: 'Using more than one monitor?<br>The rest should go dark for the movie.', lead: '<strong>CineDim</strong> keeps your eyes on the movie. Play a video full screen and your other monitors go black. Leave full screen and they come back.',
   play: 'Play the movie', pause: 'Pause', resume: 'Resume', stop: 'Exit full screen', dark: 'Darkness',
   tip0: 'Press the middle monitor or the button to start.', tip1: 'Move the pointer to a dark monitor to peek at it.', tip2: 'Paused, and the other monitors stay dark.',
   featH: 'Made for watching movies',
