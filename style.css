@@ -30,7 +30,7 @@ svg.go path.k{animation:draw .7s cubic-bezier(.6,0,.2,1) both;animation-delay:ca
 .lead{font-size:clamp(18px,1.55vw,23px);line-height:1.6;max-width:34em}
 .big{display:block;font-weight:800;font-size:1.36em;line-height:1.35;letter-spacing:-.03em;margin-bottom:.4em;text-wrap:balance}
 .lead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;align-items:end}
-#leadSeal{width:104px;height:104px;rotate:-8deg}#leadSeal canvas{width:100%;height:100%;animation:thud .32s 1.9s cubic-bezier(.5,0,.9,.4) both}
+#leadSeal{width:68px;height:68px;rotate:-8deg}#leadSeal canvas{width:100%;height:100%;animation:thud .32s 1.9s cubic-bezier(.5,0,.9,.4) both}
 .note{font-weight:700;margin-top:8px}.note:empty{display:none}
 .print{position:absolute;width:170px;height:170px;margin:-85px;pointer-events:none;z-index:0;rotate:var(--r);animation:thud .22s both,fade 4s 9s both}
 @keyframes fade{to{opacity:0}}
